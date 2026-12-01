@@ -1,27 +1,34 @@
-class Rectangle:
- def __init__(self,length,width):
-  self.__length=length
-  self.__width=width
 
- def area(self):
-  return self.__length*self.__width
+class BankAccount:
+    def __init__(self, acc_no, name, acc_type, balance):
+        self.acc_no = acc_no
+        self.name = name
+        self.acc_type = acc_type
+        self.balance = balance
 
- def __lt__(self,other):
-  return self.area() < other.area()
+    def deposit(self, amount):
+        self.balance += amount
+        print("amount deposited:", amount)
+        print("updated balance:", self.balance)
 
-l1=float(input("enter length of Rectangle 1:"))
-w1=float(input("enter width of rectangle 1:"))
-l2=float(input("enter length of rectangle 2:"))
-w2=float(input("enter width of rectangle 2:"))
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print("insufficient balance!")
+        else:
+            self.balance -= amount
+            print("amount withdrawn:", amount)
+            print("updated balance:", self.balance)
 
-r1=Rectangle(l1,w1)
-r2=Rectangle(l2,w2)
 
-if r1 < r2:
-    print("rectangle 1 has smaller area")
-elif r2 < r1:
-    print("rectangle 2 has smaller area")
+acc_no = input("enter account number:")
+name = input("enter name:")
+acc_type = input("enter account type:")
+balance = float(input("enter initial balance:"))
 
-else:
-    print("both rectangle have equal area")
+account = BankAccount(acc_no, name, acc_type, balance)
 
+deposit_amount = float(input("enter amount to deposit:"))
+account.deposit(deposit_amount)
+
+withdrawn_amount = float(input("enter amount to withdraw:"))
+account.withdraw(withdrawn_amount)
